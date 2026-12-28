@@ -8,7 +8,9 @@
 - 한국어판: [sigco3111/solzero](https://github.com/sigco3111/solzero) · 플레이: https://sigco3111.github.io/solzero/
 - 빌드 과정이 없습니다. 폴더를 정적 호스팅에 올리면 그대로 동작합니다.
 
-> 스크린샷은 원작 README의 이미지입니다(원작 자료). 검증 환경에서 WebGL 장면 캡처가 되지 않아 한국어판 화면 캡처는 넣지 못했습니다. 게임 화면은 https://sigco3111.github.io/solzero/ 에서 바로 확인할 수 있습니다.
+![한국어판 실행 화면 — 착륙 직후 HUD와 건물 정보](screenshot-ko.png)
+
+> 맨 위 이미지는 원작 README의 자료이고, 두 번째는 이 한국어판을 실제로 실행해 캡처한 화면입니다(1600×813). HUD·목표·건물 설명·탭이 한국어로 표시됩니다.
 
 ## 게임 내용
 
