@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>Sol Zero</title>
+<title>솔 제로 (Sol Zero)</title>
 <meta name="claude:search" content="A 3D real-time strategy and base-building game set on Mars. The player lands with six humanoid robots, two cargo rovers and a scanning drone, builds power, drill rigs, a machine factory, data centers and signal relays, makes return fuel from ice and Martian air, rings the base with a shield wall, holds off the native Kessh and giant sandworms and grows from an outpost to a free city under domes in six levels. Real climate, blue sunsets, dust storms.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#1a0f0c">
@@ -12,13 +12,14 @@
 @font-face{font-family:Michroma;src:url(michroma.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--mat:rgba(24,17,17,.93);--card:#33272599;--fill:rgba(255,226,208,.13);--ink:#fff6ef;--sub:#d3bcae;--sep:rgba(255,220,200,.15);--or:#ff7a30;--cy:#74dcff;--red:#ff6552;--green:#5fd68a;--shadow:0 8px 28px rgba(10,2,0,.45)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;background:#1a0f0c;color:var(--ink);font:400 15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+html,body{height:100%;margin:0;overflow:hidden;background:#1a0f0c;color:var(--ink);font:400 15px/1.35 -apple-system,BlinkMacSystemFont,""Noto Sans KR", "SF Pro Text"","Helvetica Neue",Inter,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit}button:focus-visible,summary:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}[hidden]{display:none!important}
 .mat{background:var(--mat);border-radius:20px;box-shadow:var(--shadow)}@media(pointer:fine){.mat{background:rgba(24,16,15,.72);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}}
 svg.i{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <canvas id="c" aria-label="Mars surface, the game view"></canvas>
@@ -60,11 +61,11 @@ kbd{display:none;font:600 11px -apple-system,sans-serif;color:var(--sub);letter-
 <div id="hud" hidden>
   <div id="top">
     <div class="row"><button id="res" class="pill mat" aria-label="Stores"></button><span class="sp"></span><button id="bspd" class="rund mat" aria-label="Game speed" style="font-weight:700;text-align:center">1×</button><button id="bmenu" class="rund mat" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-    <div class="row" id="r2"><button id="pw" class="pill mat" aria-label="Power"><span><span id="pwb"><i></i></span><span id="net">0</span></span></button><button id="cpu" class="pill mat" aria-label="Computing power"></button><button id="clock" class="pill mat" aria-label="Climate"><span><canvas width="78" height="78"></canvas><span id="sol">Sol 0</span></span></button></div>
+    <div class="row" id="r2"><button id="pw" class="pill mat" aria-label="Power"><span><span id="pwb"><i></i></span><span id="net">0</span></span></button><button id="cpu" class="pill mat" aria-label="Computing power"></button><button id="clock" class="pill mat" aria-label="Climate"><span><canvas width="78" height="78"></canvas><span id="sol">솔 0</span></span></button></div>
     <div id="next" class="mat"><button></button><button class="x" aria-label="Hide"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="msg" aria-live="polite"></div>
   </div>
-  <div id="bot"><div id="mw"><canvas id="mini" width="344" height="344" aria-label="Map"></canvas><button id="bmap" aria-label="Large map"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div><div id="rt"><div id="hint" class="mat" hidden></div><div id="sheet" class="mat" hidden></div><div id="place" hidden><button class="mat no">Cancel</button><button class="mat rot">Rotate</button><button class="ja">Build here</button></div><div id="wallb" hidden><button class="mat un">Undo</button><button class="mat ri">Auto ring</button><button class="ja">Done</button></div><div id="acts"><div id="quick" class="mat"></div><div id="cats" class="mat"></div><button id="bbuild"><svg class="i" viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3zM15.500 8.500L5 19"/><path d="M9 4H4v5"/></svg>Build</button></div></div></div>
+  <div id="bot"><div id="mw"><canvas id="mini" width="344" height="344" aria-label="Map"></canvas><button id="bmap" aria-label="Large map"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div><div id="rt"><div id="hint" class="mat" hidden></div><div id="sheet" class="mat" hidden></div><div id="place" hidden><button class="mat no">취소</button><button class="mat rot">회전</button><button class="ja">여기에 건설</button></div><div id="wallb" hidden><button class="mat un">되돌리기</button><button class="mat ri">자동 고리</button><button class="ja">완료</button></div><div id="acts"><div id="quick" class="mat"></div><div id="cats" class="mat"></div><button id="bbuild"><svg class="i" viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3zM15.500 8.500L5 19"/><path d="M9 4H4v5"/></svg>건설</button></div></div></div>
   <div id="burger" class="mat" hidden></div><div id="big" hidden><canvas width="1000" height="1000" aria-label="Large map"></canvas></div><div id="box" hidden></div><svg id="hold" viewBox="0 0 104 104" hidden aria-hidden="true"><circle cx="52" cy="52" r="46"/><circle class="f" cx="52" cy="52" r="46"/></svg>
 </div>
 <style>
@@ -72,14 +73,14 @@ kbd{display:none;font:600 11px -apple-system,sans-serif;color:var(--sub);letter-
 h1{font:400 clamp(38px,6vw,60px)/1.05 Michroma,"Eurostile Extended","Helvetica Neue",Arial,sans-serif;margin:0;letter-spacing:-.01em;text-shadow:0 2px 24px #2a0d04aa}#menu .t{font-size:18px;line-height:1.4;margin:12px 0 22px;text-shadow:0 1px 12px #2a0d04}#menu .k{padding:16px;border-radius:24px}#menu .k>.n{font-size:14px;color:var(--sub);margin:8px 2px 14px;min-height:2.7em}
 .big{display:block;width:100%;min-height:52px;border-radius:26px;text-align:center;font-weight:700;font-size:17px;background:var(--fill);margin-top:8px}.big.pri{background:var(--or);color:#210a00}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--cy);margin-top:6px}details p{margin:0 0 10px;font-size:14px;color:var(--sub);line-height:1.45}details b{color:var(--ink)}
 #cap{position:fixed;left:0;right:0;bottom:12%;text-align:center;padding:0 24px;pointer-events:none;font-size:clamp(18px,2.6vw,26px);font-weight:500;text-shadow:0 2px 18px #200a02,0 0 4px #200a02}#cap small{display:block;font-size:14px;margin-top:10px;color:var(--sub)}
-#end{position:fixed;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}#end .mat{pointer-events:auto;width:min(430px,100%);padding:24px}#end h2{font:400 28px/1.15 Michroma,"Eurostile Extended",Arial,sans-serif;margin:0 0 10px}#end p{margin:0 0 12px;color:var(--sub)}#end dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0 0 12px;font-variant-numeric:tabular-nums}#end dd{margin:0;font-weight:600}
+#end{position:fixed;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}#end .mat{pointer-events:auto;width:min(430px,100%);padding:24px}#end h2{font:400 28px/1.15 Michroma,"Noto Sans KR","Eurostile Extended",Arial,sans-serif;margin:0 0 10px}#end p{margin:0 0 12px;color:var(--sub)}#end dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0 0 12px;font-variant-numeric:tabular-nums}#end dd{margin:0;font-weight:600}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#1a0f0c;font-weight:500;color:var(--sub);text-align:center;padding:24px}
 @media(max-width:640px){#hint{max-width:calc(100% - 118px)}#menu{background:linear-gradient(transparent 30%,#1a0a05b8 58%,#1a0a05e0);align-items:flex-end;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px))}#menu .t{font-size:16px;margin:8px 0 14px}h1{font-size:40px}}
 </style>
-<div id="menu" hidden><div class="p"><h1>Sol Zero</h1><p class="t">No people yet. A ship, a handful of robots and an AI that takes your orders. Make Mars ready for them.</p>
-  <div class="k mat"><div class="seg" id="diff"></div><p class="n" id="dtxt"></p><button class="big pri" id="bnew">Land on Mars</button><button class="big" id="bcont" hidden>Continue</button>
-  <details><summary>Controls</summary><p><b>Phone:</b> tap to select, tap the ground to send. Drag moves the map, two fingers zoom and turn it. Hold until the ring is full, then drag a frame around a group. Double-tap a robot selects all of its kind. The arrows on the small map open the large one.</p><p><b>Mac:</b> left click selects, dragging selects a group, right click sends. Move the pointer to the edge, use the arrow keys or drag with the right button to move the map. The wheel zooms, Shift with left or right arrow turns the view.</p><p><b>Keys:</b> Q W E R T open Power, Industry, Network, Colony and Defense, the next letter picks the building: Q Q is a solar array. Selected Humanoids build it themselves. S stop, C recharge, O autopilot, F guards, . idle robots, H the ship, Shift with a digit saves a group, the digit calls it. Space jumps to the last message, Tab shows the large map, P pauses, + and − set the speed.</p><p><b>Orders:</b> a robot you send somewhere stays under your command until you switch its autopilot on again.</p></details></div></div></div>
-<div id="cap" hidden></div><div id="end" hidden></div><div id="load">Preparing the landing site</div>
+<div id="menu" hidden><div class="p"><h1>솔 제로</h1><p class="t">아직 사람은 없습니다. 우주선 하나, 로봇 몇 대, 그리고 당신의 명령을 따르는 AI. 그들이 살 수 있게 화성을 준비하세요.</p>
+  <div class="k mat"><div class="seg" id="diff"></div><p class="n" id="dtxt"></p><button class="big pri" id="bnew">화성에 착륙</button><button class="big" id="bcont" hidden>계속하기</button>
+  <details><summary>조작법</summary><p><b>폰:</b> 탭해서 선택하고, 지면을 탭해서 보냅니다. 드래그로 지도를 움직이고, 두 손가락으로 확대·회전합니다. 링이 다 찰 때까지 누르고 있으면 그룹 지정 프레임을 그릴 수 있습니다. 로봇을 두 번 탭하면 같은 종류가 모두 선택됩니다. 작은 지도의 화살표를 누르면 큰 지도가 열립니다.</p><p><b>맥:</b> 왼쪽 클릭으로 선택, 드래그로 그룹 선택, 오른쪽 클릭으로 이동 명령. 포인터를 가장자리로 밀거나 방향키, 또는 오른쪽 버튼 드래그로 지도를 움직입니다. 휠로 확대, Shift+좌우 방향키로 시점을 돌립니다.</p><p><b>키보드:</b> Q W E R T 로 전력·산업·네트워크·콜로니·방어 탭을 열고, 이어지는 글자로 건물을 고릅니다. Q Q 는 태양광 어레이입니다. 선택된 휴머노이드가 직접 짓습니다. S 정지, C 충전, O 자동 항법, F 경비, . 유휴 로봇, H 우주선, Shift+숫자로 그룹 저장, 숫자로 호출. Space 마지막 메시지로 이동, Tab 큰 지도, P 일시정지, + / − 속도.</p><p><b>명령:</b> 어디론가 보낸 로봇은 자동 항법을 다시 켜기 전까지 당신의 명령 아래에 있습니다.</p></details></div></div></div>
+<div id="cap" hidden></div><div id="end" hidden></div><div id="load">착륙 지점 준비 중</div>
 <script type="module" src="game.js"></script>
 <script>if (/\.github\.io$|^localhost$/.test(location.hostname) && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>

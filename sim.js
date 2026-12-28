@@ -8,76 +8,76 @@ export const hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, l
 
 /* ---------- Daten ---------- */
 export const BLD = {
-  lander: { n: 'Lander', d: 'Your ship and the seat of the AI. Its fusion reactor always runs, but it cannot carry a whole colony. If the ship falls, the mission is over.', hp: 1800, r: 5.4, link: 24, gen: 12, sig: 64, cpu: 14, cap: 1000, vis: 34, chg: 1, light: 22 },
-  solar: { n: 'Solar array', d: 'Free power while the sun is up. Dust settles on the cells until a Humanoid or a passing dust devil cleans them.', c: { metal: 35, silicon: 30 }, t: 10, hp: 160, r: 3, link: 15, sun: 11, vis: 10, cat: 'Power' },
-  wind: { n: 'Wind turbine', d: 'Martian air has one percent of the density on Earth. Even big blades earn little on a calm day, but ten times as much in a dust storm.', c: { metal: 60, silicon: 15 }, t: 13, hp: 180, r: 1.7, link: 15, wind: 6, vis: 12, noise: 1, cat: 'Power' },
-  battery: { n: 'Battery bank', d: 'Stores 1000 units. Fill it by day, live on it by night.', c: { metal: 45, silicon: 30 }, t: 10, hp: 200, r: 2.2, link: 15, cap: 1000, vis: 9, light: 6, cat: 'Power' },
-  reactor: { n: 'Fission reactor', d: 'Steady output in any weather. Its waste heat also warms the colony.', c: { metal: 240, silicon: 120, rare: 60 }, t: 45, hp: 500, r: 3.6, link: 18, gen: 48, warm: .25, vis: 12, light: 9, noise: 1, req: 'fission', cat: 'Power' },
-  fusion: { n: 'Fusion reactor', d: 'A star in a bottle, with a core sent from Earth. The colony never runs dry again.', c: { metal: 500, steel: 450, rare: 400, chips: 250 }, t: 60, hp: 900, r: 5, link: 24, gen: 130, warm: .45, vis: 16, light: 16, req: 'fusion', cat: 'Power' },
-  depot: { n: 'Storage yard', d: 'All material has to come here. Only what lies in a storage yard can be used. Build a second one close to distant deposits.', c: { metal: 60, silicon: 10 }, t: 14, hp: 520, r: 4.4, link: 20, use: .5, drop: 1, chg: 1, vis: 18, light: 14, cat: 'Industry' },
-  drill: { n: 'Drill rig', d: 'Digs by itself as long as it has power. Fills a bin, and Rovers haul the ore to the storage yard.', c: { metal: 90, silicon: 25 }, t: 18, hp: 320, r: 2.6, link: 15, use: 4, vis: 12, light: 8, noise: 3, cat: 'Industry' },
-  works: { n: 'Machine Factory', d: 'Builds new robots and repairs damaged ones. The heart of the colony.', c: { metal: 130, silicon: 60 }, t: 26, hp: 700, r: 4.8, link: 18, use: .6, chg: 1, vis: 18, light: 16, noise: 1, cat: 'Industry' },
-  fuel: { n: 'Fuel plant', d: 'Sabatier process: water and carbon dioxide from the air become methane and oxygen. The fuel for the flight home is made here, not on Earth.', c: { metal: 120, silicon: 60 }, t: 24, hp: 380, r: 3.4, link: 16, use: 6, vis: 12, light: 10, make: ['fuel', .35, { water: .25 }], cat: 'Industry' },
-  steel: { n: 'Steel works', d: 'Melts iron oxide and takes the carbon from the air. Everything bigger than a dome needs steel.', c: { metal: 180, silicon: 60 }, t: 30, hp: 600, r: 4.2, link: 16, use: 9, noise: 1, vis: 12, light: 13, make: ['steel', .6, { metal: .85 }], cat: 'Industry' },
-  poly: { n: 'Polymer plant', d: 'Turns methane into plastics: seals, pipes, clothes.', c: { metal: 120, silicon: 80, steel: 20 }, t: 28, hp: 400, r: 3.4, link: 16, use: 6, vis: 12, light: 10, make: ['poly', .45, { fuel: .3, water: .08 }], cat: 'Industry' },
-  chips: { n: 'Electronics fab', d: 'Clean rooms for chips and sensors. Makes the colony independent of deliveries.', c: { metal: 160, silicon: 160, steel: 60, poly: 30 }, t: 36, hp: 420, r: 3.8, link: 16, use: 9, vis: 12, light: 11, make: ['chips', .32, { silicon: .6, rare: .05, poly: .1 }], cat: 'Industry' },
-  data: { n: 'Data center', d: 'The AI steers every single movement. One center adds computing power for 14 more machines.', c: { metal: 80, silicon: 110 }, t: 24, hp: 340, r: 3.4, link: 16, use: 6, cpu: 14, vis: 10, light: 9, req: '@works', cat: 'Network' },
-  relay: { n: 'Signal relay', d: 'Amplifies the signal of the AI. Runs on its own small panel, far from the grid. Robots without signal come back by themselves.', c: { metal: 30, silicon: 25 }, t: 9, hp: 140, r: 1.2, link: 12, gen: .4, use: .4, sig: 60, vis: 18, light: 5, cat: 'Network' },
-  lab: { n: 'Robotics lab', d: 'Research better cells, tools, optics and the big machines.', c: { metal: 120, silicon: 110 }, t: 26, hp: 420, r: 3.6, link: 16, use: .6, vis: 14, light: 11, req: '@works', cat: 'Industry' },
-  mast: { n: 'Light mast', d: 'Carries the power grid a long way and floods the ground with light. The Kessh are slow and weak in the light.', c: { metal: 20, silicon: 8 }, t: 5, hp: 110, r: .9, link: 30, use: .5, vis: 20, light: 24, cat: 'Network' },
-  turret: { n: 'Sentry turret', d: 'Fires by itself at every Kessh in range. Its own battery holds 60 shots and recharges on the grid.', c: { metal: 65, silicon: 40 }, t: 14, hp: 460, r: 1.6, link: 24, use: .5, vis: 23, light: 7, dmg: 17, rng: 19, cd: .7, shot: 3, cat: 'Defense' },
-  wall: { n: 'Shield wall', d: 'Draw a line, corner by corner. A closed ring keeps out Kessh and dust, and the waste heat of your machines stays inside. Segments sink into the ground for your own robots.', c: { metal: 10, silicon: 2 }, t: 5, hp: 950, r: 1, vis: 0, cat: 'Defense' },
-  dish: { n: 'Earth antenna', d: 'Opens the link to Earth. Then you can ask for supply pods and, in the end, call the crew.', c: { metal: 160, silicon: 140, rare: 15 }, t: 32, hp: 360, r: 3.4, link: 16, use: 3, sig: 80, vis: 16, light: 8, cat: 'Network' },
-  oxygen: { n: 'Oxygen plant', d: 'Splits water into breathable air for the crew.', c: { metal: 110, silicon: 60 }, t: 24, hp: 380, r: 3.2, link: 16, use: 5, vis: 12, light: 9, cat: 'Colony' },
-  green: { n: 'Greenhouse', d: 'Grows food. Needs power for warmth and light, and some water.', c: { metal: 90, silicon: 90, water: 40 }, t: 26, hp: 300, r: 5.6, link: 16, use: 4, vis: 12, light: 12, cat: 'Colony' },
-  dome: { n: 'Habitat dome', d: 'A pressurized town under glass: houses, trees and a square for the first people.', home: 14, c: { metal: 230, silicon: 210, water: 50 }, t: 48, hp: 500, r: 10, link: 18, use: 2, vis: 14, light: 24, cat: 'Colony' },
-  quarter: { n: 'Residential quarter', d: 'Printed vaults under two meters of regolith. The soil keeps the cosmic radiation out.', c: { metal: 120, silicon: 80, steel: 30 }, t: 32, hp: 700, r: 6.6, link: 18, use: 3, home: 28, vis: 12, light: 13, cat: 'Colony' },
-  clinic: { n: 'Clinic', d: 'Low gravity is hard on bones and hearts. Looks after 80 people.', c: { metal: 90, silicon: 90, steel: 20 }, t: 26, hp: 400, r: 3.3, link: 16, use: 3, serve: ['health', 80], vis: 12, light: 12, cat: 'Colony' },
-  park: { n: 'Biodome', d: 'Trees, grass and a pond under glass. 80 people come here to remember Earth.', c: { silicon: 140, steel: 40, water: 80 }, t: 34, hp: 420, r: 9, link: 18, use: 4, serve: ['green', 80], vis: 12, light: 15, cat: 'Colony' },
-  uni: { n: 'Academy', d: 'Teaches 250 people, doubles research speed, and slowly learns to understand the Kessh.', c: { metal: 160, silicon: 160, steel: 60, poly: 40 }, t: 40, hp: 520, r: 8, link: 18, use: 5, serve: ['school', 250], vis: 14, light: 24, cat: 'Colony' },
-  arco: { n: 'Arcology', d: 'A terraced tower under one great dome: homes, gardens and workshops for 90 people.', c: { silicon: 240, steel: 160, poly: 80, chips: 20 }, t: 55, hp: 1200, r: 12, link: 22, use: 9, home: 90, vis: 18, light: 32, cat: 'Colony' },
-  hall: { n: 'City hall', d: 'Where a colony becomes a community with its own laws. Yes, there is a tax office too.', c: { steel: 150, poly: 120, chips: 80 }, t: 55, hp: 1000, r: 7.5, link: 22, use: 5, vis: 18, light: 20, cat: 'Colony' },
-  pad: { n: 'Landing pad', d: 'Where the first people will set foot on Mars.', c: { metal: 180, silicon: 40 }, t: 30, hp: 900, r: 6.2, link: 18, use: .5, vis: 14, light: 14, flat: 1, cat: 'Colony' },
-  port: { n: 'Rocket base', d: 'Flies to Earth and back on fuel made on Mars. Only in the launch window, when both planets stand right.', c: { metal: 260, silicon: 160, steel: 50, rare: 40 }, t: 50, hp: 800, r: 5.6, link: 20, use: 5, vis: 18, light: 17, req: 'rocketry', cat: 'Colony' },
-  hive: { n: 'Kessh spire', d: 'It reaches deep down to warm, wet rock. The Kessh feel every vibration through it.', hp: 2200, r: 5.4, foe: 1, vis: 0 },
-  nest: { n: 'Kessh nest', d: 'A young colony. It breeds fighters without a single watt.', hp: 800, r: 3.4, foe: 1, vis: 0 },
+  lander: { n: '착륙선', d: '당신의 우주선이자 AI의 본체. 융합로는 항상 돌아가지만 콜로니 전체를 감당할 수는 없습니다. 이 배가 무너지면 임무도 끝입니다.', hp: 1800, r: 5.4, link: 24, gen: 12, sig: 64, cpu: 14, cap: 1000, vis: 34, chg: 1, light: 22 },
+  solar: { n: '태양광 어레이', d: '해가 떠 있는 동안은 공짜 전력. 휴머노이드나 지나가는 회오리바람이 닦아줄 때까지 먼지가 쌓입니다.', c: { metal: 35, silicon: 30 }, t: 10, hp: 160, r: 3, link: 15, sun: 11, vis: 10, cat: 'Power' },
+  wind: { n: '풍력 터빈', d: '화성 대기의 밀도는 지구의 1퍼센트. 바람이 잔잔하면 큰 날개도 거의 못 뽑지만, 먼지 폭풍이 오면 열 배를 뽑습니다.', c: { metal: 60, silicon: 15 }, t: 13, hp: 180, r: 1.7, link: 15, wind: 6, vis: 12, noise: 1, cat: 'Power' },
+  battery: { n: '배터리 뱅크', d: '1000유닛을 저장합니다. 낮에 채우고 밤에 씁니다.', c: { metal: 45, silicon: 30 }, t: 10, hp: 200, r: 2.2, link: 15, cap: 1000, vis: 9, light: 6, cat: 'Power' },
+  reactor: { n: '핵분열 원자로', d: '어떤 날씨에도 일정한 출력. 폐열로 콜로니를 덥히기도 합니다.', c: { metal: 240, silicon: 120, rare: 60 }, t: 45, hp: 500, r: 3.6, link: 18, gen: 48, warm: .25, vis: 12, light: 9, noise: 1, req: 'fission', cat: 'Power' },
+  fusion: { n: '핵융합 원자로', d: '병에 담은 별. 지구에서 보낸 코어로 돌아갑니다. 이제 콜로니는 전력이 마르지 않습니다.', c: { metal: 500, steel: 450, rare: 400, chips: 250 }, t: 60, hp: 900, r: 5, link: 24, gen: 130, warm: .45, vis: 16, light: 16, req: 'fusion', cat: 'Power' },
+  depot: { n: '저장 야드', d: '모든 자재는 여기로 모입니다. 저장 야드에 있는 것만 쓸 수 있습니다. 먼 광맥 근처에 하나 더 지으세요.', c: { metal: 60, silicon: 10 }, t: 14, hp: 520, r: 4.4, link: 20, use: .5, drop: 1, chg: 1, vis: 18, light: 14, cat: 'Industry' },
+  drill: { n: '시추 장비', d: '전력이 있는 한 스스로 캡니다. 통을 채우면 로버가 광석을 저장 야드로 나릅니다.', c: { metal: 90, silicon: 25 }, t: 18, hp: 320, r: 2.6, link: 15, use: 4, vis: 12, light: 8, noise: 3, cat: 'Industry' },
+  works: { n: '기계 공장', d: '새 로봇을 만들고 고장난 로봇을 고칩니다. 콜로니의 심장.', c: { metal: 130, silicon: 60 }, t: 26, hp: 700, r: 4.8, link: 18, use: .6, chg: 1, vis: 18, light: 16, noise: 1, cat: 'Industry' },
+  fuel: { n: '연료 공장', d: '사바티에 공정: 물과 대기 중 이산화탄소로 메탄과 산소를 만듭니다. 귀환 연료는 지구가 아니라 여기서 만듭니다.', c: { metal: 120, silicon: 60 }, t: 24, hp: 380, r: 3.4, link: 16, use: 6, vis: 12, light: 10, make: ['fuel', .35, { water: .25 }], cat: 'Industry' },
+  steel: { n: '제철소', d: '산화철을 녹이고 탄소는 공기에서 가져옵니다. 돔보다 큰 구조물에는 모두 강철이 듭니다.', c: { metal: 180, silicon: 60 }, t: 30, hp: 600, r: 4.2, link: 16, use: 9, noise: 1, vis: 12, light: 13, make: ['steel', .6, { metal: .85 }], cat: 'Industry' },
+  poly: { n: '폴리머 공장', d: '메탄을 플라스틱으로 바꿉니다. 실링, 배관, 의복.', c: { metal: 120, silicon: 80, steel: 20 }, t: 28, hp: 400, r: 3.4, link: 16, use: 6, vis: 12, light: 10, make: ['poly', .45, { fuel: .3, water: .08 }], cat: 'Industry' },
+  chips: { n: '전자 부품 공장', d: '칩과 센서를 만드는 클린룸. 보급에 기대지 않게 해줍니다.', c: { metal: 160, silicon: 160, steel: 60, poly: 30 }, t: 36, hp: 420, r: 3.8, link: 16, use: 9, vis: 12, light: 11, make: ['chips', .32, { silicon: .6, rare: .05, poly: .1 }], cat: 'Industry' },
+  data: { n: '데이터 센터', d: 'AI가 모든 움직임을 조종합니다. 센터 하나가 기계 14대분의 연산을 더합니다.', c: { metal: 80, silicon: 110 }, t: 24, hp: 340, r: 3.4, link: 16, use: 6, cpu: 14, vis: 10, light: 9, req: '@works', cat: 'Network' },
+  relay: { n: '신호 중계기', d: 'AI 신호를 증폭합니다. 자체 소형 패널로 돌아가 멀리도 닿습니다. 신호를 잃은 로봇은 스스로 돌아옵니다.', c: { metal: 30, silicon: 25 }, t: 9, hp: 140, r: 1.2, link: 12, gen: .4, use: .4, sig: 60, vis: 18, light: 5, cat: 'Network' },
+  lab: { n: '로봇 공학 연구소', d: '더 나은 전지, 공구, 광학, 대형 기계를 연구합니다.', c: { metal: 120, silicon: 110 }, t: 26, hp: 420, r: 3.6, link: 16, use: .6, vis: 14, light: 11, req: '@works', cat: 'Industry' },
+  mast: { n: '조명 타워', d: '전력망을 멀리까지 잇고 지면을 밝힙니다. 케시는 빛 속에서 느리고 약해집니다.', c: { metal: 20, silicon: 8 }, t: 5, hp: 110, r: .9, link: 30, use: .5, vis: 20, light: 24, cat: 'Network' },
+  turret: { n: '경비 포탑', d: '사거리 안의 케시를 스스로 쏩니다. 자체 배터리로 60발을 쏘고 전력망에서 충전합니다.', c: { metal: 65, silicon: 40 }, t: 14, hp: 460, r: 1.6, link: 24, use: .5, vis: 23, light: 7, dmg: 17, rng: 19, cd: .7, shot: 3, cat: 'Defense' },
+  wall: { n: '방어벽', d: '모서리를 따라 선을 그으세요. 고리를 닫으면 케시와 먼지를 막고 기계 폐열이 안에 남습니다. 아군 로봇이 지나갈 때는 벽이 땅으로 내려갑니다.', c: { metal: 10, silicon: 2 }, t: 5, hp: 950, r: 1, vis: 0, cat: 'Defense' },
+  dish: { n: '지구 안테나', d: '지구와의 연결을 엽니다. 보급 포드를 요청하고, 마지막에는 승무원을 부를 수 있습니다.', c: { metal: 160, silicon: 140, rare: 15 }, t: 32, hp: 360, r: 3.4, link: 16, use: 3, sig: 80, vis: 16, light: 8, cat: 'Network' },
+  oxygen: { n: '산소 공장', d: '물을 분해해 승무원이 마실 공기를 만듭니다.', c: { metal: 110, silicon: 60 }, t: 24, hp: 380, r: 3.2, link: 16, use: 5, vis: 12, light: 9, cat: 'Colony' },
+  green: { n: '온실', d: '식량을 재배합니다. 온도와 빛을 위한 전력, 그리고 약간의 물이 필요합니다.', c: { metal: 90, silicon: 90, water: 40 }, t: 26, hp: 300, r: 5.6, link: 16, use: 4, vis: 12, light: 12, cat: 'Colony' },
+  dome: { n: '거주 돔', d: '유리 아래 압력 도시. 집과 나무, 첫 사람들을 위한 광장이 있습니다.', home: 14, c: { metal: 230, silicon: 210, water: 50 }, t: 48, hp: 500, r: 10, link: 18, use: 2, vis: 14, light: 24, cat: 'Colony' },
+  quarter: { n: '주거 구역', d: '2미터 표토 아래에 찍어 올린 아치 구조. 흙이 우주 방사선을 막아줍니다.', c: { metal: 120, silicon: 80, steel: 30 }, t: 32, hp: 700, r: 6.6, link: 18, use: 3, home: 28, vis: 12, light: 13, cat: 'Colony' },
+  clinic: { n: '의료소', d: '저중력은 뼈와 심장에 혹독합니다. 80명을 돌봅니다.', c: { metal: 90, silicon: 90, steel: 20 }, t: 26, hp: 400, r: 3.3, link: 16, use: 3, serve: ['health', 80], vis: 12, light: 12, cat: 'Colony' },
+  park: { n: '바이오돔', d: '유리 아래 나무와 잔디, 연못. 80명이 지구를 떠올리러 옵니다.', c: { silicon: 140, steel: 40, water: 80 }, t: 34, hp: 420, r: 9, link: 18, use: 4, serve: ['green', 80], vis: 12, light: 15, cat: 'Colony' },
+  uni: { n: '아카데미', d: '250명을 가르치고 연구 속도를 두 배로 올리며, 케시를 조금씩 이해해 갑니다.', c: { metal: 160, silicon: 160, steel: 60, poly: 40 }, t: 40, hp: 520, r: 8, link: 18, use: 5, serve: ['school', 250], vis: 14, light: 24, cat: 'Colony' },
+  arco: { n: '아콜로지', d: '거대한 돔 아래 계단식 타워. 90명의 주거, 정원, 작업장.', c: { silicon: 240, steel: 160, poly: 80, chips: 20 }, t: 55, hp: 1200, r: 12, link: 22, use: 9, home: 90, vis: 18, light: 32, cat: 'Colony' },
+  hall: { n: '시청', d: '콜로니가 자기 법을 가진 공동체가 되는 곳. 세무과도 있습니다.', c: { steel: 150, poly: 120, chips: 80 }, t: 55, hp: 1000, r: 7.5, link: 22, use: 5, vis: 18, light: 20, cat: 'Colony' },
+  pad: { n: '착륙 패드', d: '첫 사람들이 화성에 발을 딛을 자리.', c: { metal: 180, silicon: 40 }, t: 30, hp: 900, r: 6.2, link: 18, use: .5, vis: 14, light: 14, flat: 1, cat: 'Colony' },
+  port: { n: '로켓 기지', d: '화성에서 만든 연료로 지구를 왕복합니다. 두 행성이 정렬하는 발사 창에서만 가능합니다.', c: { metal: 260, silicon: 160, steel: 50, rare: 40 }, t: 50, hp: 800, r: 5.6, link: 20, use: 5, vis: 18, light: 17, req: 'rocketry', cat: 'Colony' },
+  hive: { n: '케시 첨탑', d: '따뜻하고 젖은 암반까지 깊이 뻗어 있습니다. 케시는 이 첨탑으로 모든 진동을 느낍니다.', hp: 2200, r: 5.4, foe: 1, vis: 0 },
+  nest: { n: '케시 둥지', d: '어린 군체. 전력 한 와트 없이 전투원을 길러냅니다.', hp: 800, r: 3.4, foe: 1, vis: 0 },
 };
 const LVS = { reactor: 3, fusion: 6, lab: 2, dish: 3, oxygen: 3, green: 3, dome: 3, pad: 3, fuel: 3, steel: 4, poly: 4, quarter: 4, clinic: 4, park: 4, port: 4, chips: 5, uni: 5, arco: 5, hall: 6 }; for (const k in LVS) BLD[k].lv = LVS[k];
 const HEAT = { dome: 1, green: 1.2, quarter: .9, clinic: .8, park: 1.1, uni: .8, arco: .8, hall: .7, oxygen: .5, lab: .3, works: .2, data: -.35 }; for (const k in HEAT) BLD[k].heat = HEAT[k];
-export const LEVEL = [null, ['Landing site', 'A ship, a few robots, and nothing else for 200 million kilometers.'], ['Outpost', 'The machines have settled in. Now build the network that keeps them alive.'], ['Base', 'Prepare for people. Earth sends a crew once air, food and the fuel for the way home are ready on Mars.'], ['Settlement', 'People live here now. They need homes, doctors and something green.'], ['Colony', 'Children are born here. Build the industry that makes you independent.'], ['City', 'One last step: a city that can live without Earth.']];
+export const LEVEL = [null, ['착륙 지점', '우주선 하나, 로봇 몇 대, 그리고 2억 킬로미터 동안 아무것도 없습니다.'], ['전초 기지', '기계들이 자리를 잡았습니다. 이제 이들을 살리는 네트워크를 지으세요.'], ['기지', '사람을 맞을 준비. 화성에서 공기와 식량, 귀환 연료가 준비되면 지구가 승무원을 보냅니다.'], ['정착지', '이제 사람이 삽니다. 집과 의사, 그리고 무언가 초록인 것이 필요합니다.'], ['콜로니', '아이들이 태어납니다. 지구 없이도 서는 산업을 지으세요.'], ['도시', '마지막 단계: 지구 없이 살아가는 도시.']];
 const UPG = ['solar', 'wind', 'battery', 'drill', 'data', 'relay', 'oxygen', 'green', 'fuel', 'steel', 'poly', 'chips', 'turret', 'works', 'quarter', 'clinic', 'park', 'mast', 'depot', 'wall']; for (const k of UPG) BLD[k].upg = 1;
 export const MK = b => [1, 1.6, 2.4][(b.mk || 1) - 1], upCost = b => { const D = BLD[b.k], v = Object.values(D.c).reduce((a, x) => a + x, 0); return (b.mk || 1) === 1 ? { metal: Math.round(v * .5 / 5) * 5, steel: Math.max(5, Math.round(v * .14 / 5) * 5) } : { steel: Math.max(10, Math.round(v * .22 / 5) * 5), chips: Math.max(5, Math.round(v * .1 / 5) * 5) }; };
 export const UNIT = {
-  mule: { n: 'Humanoid', d: 'Digs, builds and repairs with two good hands. Can carry a little, too.', c: { metal: 45, silicon: 25 }, t: 14, hp: 90, v: 4.6, r: .75, e: 380, vis: 15, carry: 8 },
-  rover: { n: 'Rover', d: 'The truck of the colony. Fetches what Humanoids and drill rigs have dug and hauls 60 units at a time to the storage yard.', c: { metal: 60, silicon: 35 }, t: 15, hp: 150, v: 7.6, r: 1.35, e: 700, vis: 18, carry: 60 },
-  sentinel: { n: 'Sentinel', d: 'Laser walker. Holds the line as long as its cells last.', c: { metal: 75, silicon: 40 }, t: 18, hp: 190, v: 5, r: 1.15, e: 480, vis: 20, dmg: 13, rng: 14, cd: .8, shot: .9 },
-  volt: { n: 'Volt', d: 'Rolling battery. Recharges and patches up every robot around it.', c: { metal: 90, silicon: 70 }, t: 20, hp: 200, v: 4.8, r: 1.4, e: 1800, vis: 14, aura: 11 },
-  lark: { n: 'Skylark', d: 'Small survey drone. Flies over cliffs, scans the ground and brings back rock samples.', c: { metal: 25, silicon: 40 }, t: 11, hp: 55, v: 11, r: .8, e: 640, vis: 25, fly: 1 },
-  titan: { n: 'Titan', d: 'Heavy walker with twin cannons. Cracks a spire open.', c: { metal: 260, silicon: 130, rare: 30 }, t: 42, hp: 950, v: 3.4, r: 2.1, e: 900, vis: 20, dmg: 60, rng: 17, cd: 1.7, shot: 2.6, splash: 3.4, req: 'robotics' },
-  skitter: { n: 'Skitter', d: 'A shell of silicate, quick and many. Lives on chemical energy from the rock, like the deep microbes of Earth.', hp: 55, v: 7, r: .85, vis: 16, dmg: 7, rng: 1.6, cd: .7, foe: 1 },
-  slinger: { n: 'Slinger', d: 'Throws splinters of volcanic glass.', hp: 48, v: 5.4, r: .8, vis: 18, dmg: 9, rng: 12, cd: 1.5, foe: 1 },
+  mule: { n: '휴머노이드', d: '두 손으로 파고 짓고 고칩니다. 조금은 나를 수도 있습니다.', c: { metal: 45, silicon: 25 }, t: 14, hp: 90, v: 4.6, r: .75, e: 380, vis: 15, carry: 8 },
+  rover: { n: '로버', d: '콜로니의 트럭. 휴머노이드와 시추 장비가 캔 것을 모아 한 번에 60유닛씩 저장 야드로 나릅니다.', c: { metal: 60, silicon: 35 }, t: 15, hp: 150, v: 7.6, r: 1.35, e: 700, vis: 18, carry: 60 },
+  sentinel: { n: '센티널', d: '레이저 워커. 전지가 버티는 동안 전선을 지킵니다.', c: { metal: 75, silicon: 40 }, t: 18, hp: 190, v: 5, r: 1.15, e: 480, vis: 20, dmg: 13, rng: 14, cd: .8, shot: .9 },
+  volt: { n: '볼트', d: '굴러다니는 배터리. 주변 로봇을 충전하고 수리합니다.', c: { metal: 90, silicon: 70 }, t: 20, hp: 200, v: 4.8, r: 1.4, e: 1800, vis: 14, aura: 11 },
+  lark: { n: '스카이라크', d: '소형 정찰 드론. 절벽을 넘어 지면을 스캔하고 암석 샘플을 가져옵니다.', c: { metal: 25, silicon: 40 }, t: 11, hp: 55, v: 11, r: .8, e: 640, vis: 25, fly: 1 },
+  titan: { n: '타이탄', d: '쌍포를 단 중장 워커. 첨탑을 쪼개버립니다.', c: { metal: 260, silicon: 130, rare: 30 }, t: 42, hp: 950, v: 3.4, r: 2.1, e: 900, vis: 20, dmg: 60, rng: 17, cd: 1.7, shot: 2.6, splash: 3.4, req: 'robotics' },
+  skitter: { n: '스키터', d: '규산염 껍질을 두른, 빠르고 수가 많은 개체. 지구 심해 미생물처럼 암석의 화학 에너지로 삽니다.', hp: 55, v: 7, r: .85, vis: 16, dmg: 7, rng: 1.6, cd: .7, foe: 1 },
+  slinger: { n: '슬링어', d: '화산 유리 파편을 던집니다.', hp: 48, v: 5.4, r: .8, vis: 18, dmg: 9, rng: 12, cd: 1.5, foe: 1 },
   human: { n: 'Settler', d: '', hp: 50, v: 2.7, r: .4, vis: 0, npc: 1 },
-  worm: { n: 'Sandworm', d: 'Thirty meters of muscle and stone. It follows vibration and swallows whatever stands in the open. It cannot break the foundations of a closed wall.', hp: 5200, v: 11, r: 3.4, vis: 0, foe: 1, dmg: 520, rng: 5 },
-  brute: { n: 'Shellback', d: 'A living ram.', hp: 520, v: 3.3, r: 1.9, vis: 16, dmg: 46, rng: 2.4, cd: 1.6, foe: 1 },
+  worm: { n: '샌드웜', d: '근육과 돌로 된 30미터. 진동을 따라가 노출된 것은 무엇이든 삼킵니다. 닫힌 벽의 기초는 부술 수 없습니다.', hp: 5200, v: 11, r: 3.4, vis: 0, foe: 1, dmg: 520, rng: 5 },
+  brute: { n: '셸백', d: '살아있는 공성추.', hp: 520, v: 3.3, r: 1.9, vis: 16, dmg: 46, rng: 2.4, cd: 1.6, foe: 1 },
 };
 export const TECH = {
-  cells: { n: 'Dense cells', d: 'Robots run 60 percent longer on one charge.', c: { metal: 60, silicon: 90 }, t: 40 },
-  tools: { n: 'Diamond tools', d: 'Digging by robots and rigs is 40 percent faster.', c: { metal: 110, silicon: 70, samples: 1 }, t: 45 },
-  robotics: { n: 'Heavy robotics', d: 'Unlocks the Titan, the heavy walker.', c: { metal: 150, silicon: 120, samples: 2 }, t: 60 },
-  optics: { n: 'Focused optics', d: 'All lasers hit 35 percent harder.', c: { metal: 90, silicon: 130, samples: 1 }, t: 50 },
-  dampers: { n: 'Quiet running', d: 'Machines and robots make half the noise. The Kessh hear you later, sandworms come less often and strike less.', c: { metal: 100, silicon: 60 }, t: 40 },
-  coating: { n: 'Dust-proof panels', d: 'Solar gives 25 percent more and keeps half its output in a storm.', c: { metal: 60, silicon: 140 }, t: 45 },
-  rocketry: { n: 'Rocketry', d: 'Unlocks the rocket base.', c: { metal: 160, silicon: 160, rare: 20, samples: 2 }, t: 60 },
-  fission: { n: 'Fission', d: 'Unlocks the reactor.', c: { metal: 120, silicon: 120, samples: 3 }, t: 60 },
+  cells: { n: '고밀도 전지', d: '로봇이 한 번 충전으로 60퍼센트 더 오래 움직입니다.', c: { metal: 60, silicon: 90 }, t: 40 },
+  tools: { n: '다이아몬드 공구', d: '로봇과 시추 장비의 굴착이 40퍼센트 빨라집니다.', c: { metal: 110, silicon: 70, samples: 1 }, t: 45 },
+  robotics: { n: '중장 로보틱스', d: '중장 워커 타이탄을 해금합니다.', c: { metal: 150, silicon: 120, samples: 2 }, t: 60 },
+  optics: { n: '집속 광학', d: '모든 레이저 피해가 35퍼센트 증가합니다.', c: { metal: 90, silicon: 130, samples: 1 }, t: 50 },
+  dampers: { n: '저소음 운용', d: '기계와 로봇의 소음이 절반으로 줄어듭니다. 케시가 더 늦게 알아채고, 샌드웜이 덜 오고 덜 덮칩니다.', c: { metal: 100, silicon: 60 }, t: 40 },
+  coating: { n: '방진 패널', d: '태양광 출력이 25퍼센트 늘고 폭풍 속에서도 절반을 유지합니다.', c: { metal: 60, silicon: 140 }, t: 45 },
+  rocketry: { n: '로켓 공학', d: '로켓 기지를 해금합니다.', c: { metal: 160, silicon: 160, rare: 20, samples: 2 }, t: 60 },
+  fission: { n: '핵분열', d: '원자로를 해금합니다.', c: { metal: 120, silicon: 120, samples: 3 }, t: 60 },
 };
 export const DIFF = {
-  peaceful: { n: 'Peaceful', d: 'The Kessh only defend their own ground. Build in peace.', hear: 1e12, raid: 0, grow: 0, hp: .8, guard: .6 },
-  easy: { n: 'Easy', d: 'They take a long time to find you, and come in small numbers.', hear: 4200, raid: 3, grow: 1.3, hp: .85, guard: .8 },
-  medium: { n: 'Medium', d: 'Noise draws them. From the first raid on, every night counts.', hear: 2300, raid: 4, grow: 2.4, hp: 1, guard: 1 },
-  hard: { n: 'Hard', d: 'They hear you early and they do not come alone.', hear: 1200, raid: 5, grow: 3.1, hp: 1.05, guard: 1.2 },
+  peaceful: { n: '평화로움', d: '케시는 자기 영역만 지킵니다. 평화롭게 건설하세요.', hear: 1e12, raid: 0, grow: 0, hp: .8, guard: .6 },
+  easy: { n: '쉬움', d: '당신을 찾는 데 오래 걸리고, 적은 수로 옵니다.', hear: 4200, raid: 3, grow: 1.3, hp: .85, guard: .8 },
+  medium: { n: '보통', d: '소음이 그들을 부릅니다. 첫 습격 이후로는 매 밤이 승부입니다.', hear: 2300, raid: 4, grow: 2.4, hp: 1, guard: 1 },
+  hard: { n: '어려움', d: '일찍 알아채고, 혼자 오지 않습니다.', hear: 1200, raid: 5, grow: 3.1, hp: 1.05, guard: 1.2 },
 };
 export const CPU = { mule: 1, rover: 1, lark: 1, sentinel: 1.5, volt: 1, titan: 4, turret: .5, drill: 1, works: 1, lab: 1 };
-export const PACK = { people: ['Settlers', '+20 people'], goods: ['Materials', '+400 metal, +350 silicon'], robots: ['Robots', '2 Sentinels, 2 Rovers'], cores: ['Computer cores', 'Ship computer +10'] };
+export const PACK = { people: ['정착민', '인구 +20'], goods: ['자재', '금속 +400, 규소 +350'], robots: ['로봇', '센티널 2, 로버 2'], cores: ['컴퓨터 코어', '함선 컴퓨터 +10'] };
 export const DEP = { metal: 'Iron ore', silicon: 'Silica', water: 'Buried ice', rare: 'Rare earths' };
 
 /* ---------- Rauschen ---------- */
@@ -402,7 +402,7 @@ function robots() {
     if (u.e <= 0) { u.e = 0; u.off = 1; u.mv = 0; if (o && o.t !== 'charge') u.job = o.t === 'mine' || o.t === 'build' ? o : null; const [b] = charger(u); u.ord = b ? { t: 'charge', b: b.id } : null; say(D.n + ' ran out of power. The sun will wake it.', u.x, u.z, 1); }
   }
 }
-export const RN = { metal: 'metal', silicon: 'silicon', water: 'water', rare: 'rare earths', samples: 'samples', fuel: 'fuel', steel: 'steel', poly: 'polymers', chips: 'electronics' };
+export const RN = { metal: '금속', silicon: '규소', water: '물', rare: '희토류', samples: '샘플', fuel: '연료', steel: '강철', poly: '폴리머', chips: '전자부품' };
 /* ---------- Marsrover: Behälter leeren und heimfahren ---------- */
 const src = o => { if (o.p) { const p = G.pile.find(p => p.id === o.p); return p && { x: p.x, z: p.z, r: .6, id: 0, n: p.n, k: p.k, take: q => { p.n -= q; } }; } const b = byId(o.b); return b && b.done >= 1 && b.k === 'drill' && { x: b.x, z: b.z, r: BLD.drill.r, id: b.id, n: b.bin || 0, k: b.bk, take: q => { b.bin -= q; } }; };
 function haul(u, D, o) { // holen, warten bis die Ladung lohnt, ins Lager bringen
