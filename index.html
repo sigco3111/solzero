@@ -6,8 +6,8 @@
 <meta name="claude:search" content="A 3D real-time strategy and base-building game set on Mars. The player lands with six humanoid robots, two cargo rovers and a scanning drone, builds power, drill rigs, a machine factory, data centers and signal relays, makes return fuel from ice and Martian air, rings the base with a shield wall, holds off the native Kessh and giant sandworms and grows from an outpost to a free city under domes in six levels. Real climate, blue sunsets, dust storms.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#1a0f0c">
-<meta name="description" content="A 3D real-time strategy game set on Mars, in the browser: land with a handful of robots, build a base before the first people arrive, and hold it against storms, natives and sandworms.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sol Zero"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="description" content="화성에서 벌어지는 3D 실시간 전략 게임. 로봇 몇 대로 착륙해, 첫 사람들이 오기 전에 기지를 세우고 폭풍과 원주민, 샌드웜을 막아내세요.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="솔 제로"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 @font-face{font-family:Michroma;src:url(michroma.woff2) format("woff2");font-display:swap}
 :root{color-scheme:dark;--mat:rgba(24,17,17,.93);--card:#33272599;--fill:rgba(255,226,208,.13);--ink:#fff6ef;--sub:#d3bcae;--sep:rgba(255,220,200,.15);--or:#ff7a30;--cy:#74dcff;--red:#ff6552;--green:#5fd68a;--shadow:0 8px 28px rgba(10,2,0,.45)}
@@ -22,7 +22,7 @@ svg.i{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<canvas id="c" aria-label="Mars surface, the game view"></canvas>
+<canvas id="c" aria-label="화성 지표, 게임 화면"></canvas>
 <style>
 #tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}.tag{position:absolute;left:0;top:0;font-size:14px;font-weight:700;white-space:nowrap;text-shadow:0 1px 3px #1a0800,0 0 8px #1a0800;font-variant-numeric:tabular-nums}.tag.g{font-size:16px;background:rgba(14,18,24,.86);border:1.5px solid currentColor;border-radius:12px;padding:5px 12px;text-shadow:none}
 #hud{position:fixed;inset:0;pointer-events:none}#hud button,#hud .mat,#mini{pointer-events:auto}
@@ -60,13 +60,13 @@ kbd{display:none;font:600 11px -apple-system,sans-serif;color:var(--sub);letter-
 <div id="tags" aria-hidden="true"></div>
 <div id="hud" hidden>
   <div id="top">
-    <div class="row"><button id="res" class="pill mat" aria-label="Stores"></button><span class="sp"></span><button id="bspd" class="rund mat" aria-label="Game speed" style="font-weight:700;text-align:center">1×</button><button id="bmenu" class="rund mat" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
-    <div class="row" id="r2"><button id="pw" class="pill mat" aria-label="Power"><span><span id="pwb"><i></i></span><span id="net">0</span></span></button><button id="cpu" class="pill mat" aria-label="Computing power"></button><button id="clock" class="pill mat" aria-label="Climate"><span><canvas width="78" height="78"></canvas><span id="sol">솔 0</span></span></button></div>
-    <div id="next" class="mat"><button></button><button class="x" aria-label="Hide"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="row"><button id="res" class="pill mat" aria-label="저장량"></button><span class="sp"></span><button id="bspd" class="rund mat" aria-label="게임 속도" style="font-weight:700;text-align:center">1×</button><button id="bmenu" class="rund mat" aria-label="메뉴"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="row" id="r2"><button id="pw" class="pill mat" aria-label="전력"><span><span id="pwb"><i></i></span><span id="net">0</span></span></button><button id="cpu" class="pill mat" aria-label="연산 능력"></button><button id="clock" class="pill mat" aria-label="기후"><span><canvas width="78" height="78"></canvas><span id="sol">솔 0</span></span></button></div>
+    <div id="next" class="mat"><button></button><button class="x" aria-label="숨기기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="msg" aria-live="polite"></div>
   </div>
-  <div id="bot"><div id="mw"><canvas id="mini" width="344" height="344" aria-label="Map"></canvas><button id="bmap" aria-label="Large map"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div><div id="rt"><div id="hint" class="mat" hidden></div><div id="sheet" class="mat" hidden></div><div id="place" hidden><button class="mat no">취소</button><button class="mat rot">회전</button><button class="ja">여기에 건설</button></div><div id="wallb" hidden><button class="mat un">되돌리기</button><button class="mat ri">자동 고리</button><button class="ja">완료</button></div><div id="acts"><div id="quick" class="mat"></div><div id="cats" class="mat"></div><button id="bbuild"><svg class="i" viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3zM15.500 8.500L5 19"/><path d="M9 4H4v5"/></svg>건설</button></div></div></div>
-  <div id="burger" class="mat" hidden></div><div id="big" hidden><canvas width="1000" height="1000" aria-label="Large map"></canvas></div><div id="box" hidden></div><svg id="hold" viewBox="0 0 104 104" hidden aria-hidden="true"><circle cx="52" cy="52" r="46"/><circle class="f" cx="52" cy="52" r="46"/></svg>
+  <div id="bot"><div id="mw"><canvas id="mini" width="344" height="344" aria-label="지도"></canvas><button id="bmap" aria-label="큰 지도"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div><div id="rt"><div id="hint" class="mat" hidden></div><div id="sheet" class="mat" hidden></div><div id="place" hidden><button class="mat no">취소</button><button class="mat rot">회전</button><button class="ja">여기에 건설</button></div><div id="wallb" hidden><button class="mat un">되돌리기</button><button class="mat ri">자동 고리</button><button class="ja">완료</button></div><div id="acts"><div id="quick" class="mat"></div><div id="cats" class="mat"></div><button id="bbuild"><svg class="i" viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3zM15.500 8.500L5 19"/><path d="M9 4H4v5"/></svg>건설</button></div></div></div>
+  <div id="burger" class="mat" hidden></div><div id="big" hidden><canvas width="1000" height="1000" aria-label="큰 지도"></canvas></div><div id="box" hidden></div><svg id="hold" viewBox="0 0 104 104" hidden aria-hidden="true"><circle cx="52" cy="52" r="46"/><circle class="f" cx="52" cy="52" r="46"/></svg>
 </div>
 <style>
 #menu{position:fixed;inset:0;display:flex;align-items:center;padding:24px clamp(16px,5vw,72px);pointer-events:none}#menu .p{pointer-events:auto;width:min(420px,100%);max-height:100%;overflow:auto;scrollbar-width:none}

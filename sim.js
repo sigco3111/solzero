@@ -56,7 +56,7 @@ export const UNIT = {
   titan: { n: '타이탄', d: '쌍포를 단 중장 워커. 첨탑을 쪼개버립니다.', c: { metal: 260, silicon: 130, rare: 30 }, t: 42, hp: 950, v: 3.4, r: 2.1, e: 900, vis: 20, dmg: 60, rng: 17, cd: 1.7, shot: 2.6, splash: 3.4, req: 'robotics' },
   skitter: { n: '스키터', d: '규산염 껍질을 두른, 빠르고 수가 많은 개체. 지구 심해 미생물처럼 암석의 화학 에너지로 삽니다.', hp: 55, v: 7, r: .85, vis: 16, dmg: 7, rng: 1.6, cd: .7, foe: 1 },
   slinger: { n: '슬링어', d: '화산 유리 파편을 던집니다.', hp: 48, v: 5.4, r: .8, vis: 18, dmg: 9, rng: 12, cd: 1.5, foe: 1 },
-  human: { n: 'Settler', d: '', hp: 50, v: 2.7, r: .4, vis: 0, npc: 1 },
+  human: { n: '정착민', d: '', hp: 50, v: 2.7, r: .4, vis: 0, npc: 1 },
   worm: { n: '샌드웜', d: '근육과 돌로 된 30미터. 진동을 따라가 노출된 것은 무엇이든 삼킵니다. 닫힌 벽의 기초는 부술 수 없습니다.', hp: 5200, v: 11, r: 3.4, vis: 0, foe: 1, dmg: 520, rng: 5 },
   brute: { n: '셸백', d: '살아있는 공성추.', hp: 520, v: 3.3, r: 1.9, vis: 16, dmg: 46, rng: 2.4, cd: 1.6, foe: 1 },
 };
